@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trigoilau — тригонометриялық калькулятор</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark">τ</span>
+    <span class="brand-name">Trigoilau</span>
+  </div>
+
+  <nav class="tabs" aria-label="Негізгі бөлімдер">
+    <button class="tab-btn active" data-tab="calc">Калькулятор</button>
+    <button class="tab-btn" data-tab="problems">Есептер</button>
+    <button class="tab-btn" data-tab="book">Формулалар</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- CALCULATOR -->
+  <section id="tab-calc" class="tab-panel active">
+
+    <div class="calc-wrap">
+
+      <div class="calc-modebar">
+        <span>Символдық</span>
+
+        <label class="switch">
+          <input type="checkbox" id="mode-toggle">
+          <span class="slider"></span>
+        </label>
+
+        <span>Сандық</span>
+      </div>
+
+      <div class="calc-display">
+        <div id="calc-input" class="display-input"></div>
+        <div id="calc-output" class="display-output"></div>
+      </div>
+
+      <div id="calc-error" class="calc-error" hidden></div>
+
+      <div class="calc-pad">
+
+        <div class="pad-row">
+          <button class="key key-fn" data-insert="sin(">sin</button>
+          <button class="key key-fn" data-insert="cos(">cos</button>
+          <button class="key key-fn" data-insert="tg(">tg</button>
+          <button class="key key-fn" data-insert="ctg(">ctg</button>
+        </div>
+
+        <div class="pad-row">
+          <button class="key key-fn" data-insert="arcsin(">arcsin</button>
+          <button class="key key-fn" data-insert="arccos(">arccos</button>
+          <button class="key key-fn" data-insert="arctg(">arctg</button>
+          <button class="key key-fn" data-insert="arcctg(">arcctg</button>
+        </div>
+
+        <div class="pad-row">
+          <button class="key key-angle" data-insert="pi/6">π/6</button>
+          <button class="key key-angle" data-insert="pi/4">π/4</button>
+          <button class="key key-angle" data-insert="pi/3">π/3</button>
+          <button class="key key-angle" data-insert="pi/2">π/2</button>
+          <button class="key key-angle" data-insert="pi">π</button>
+        </div>
+
+        <div class="pad-row">
+          <button class="key key-angle" data-insert="°">°</button>
+          <button class="key key-angle" data-insert="√(">√(</button>
+          <button class="key key-var" data-insert="α">α</button>
+          <button class="key key-var" data-insert="β">β</button>
+          <button class="key key-var" data-insert="γ">γ</button>
+        </div>
+
+        <div class="pad-grid">
+
+          <button class="key" data-insert="7">7</button>
+          <button class="key" data-insert="8">8</button>
+          <button class="key" data-insert="9">9</button>
+          <button class="key key-op" data-insert="/">÷</button>
+
+          <button class="key" data-insert="4">4</button>
+          <button class="key" data-insert="5">5</button>
+          <button class="key" data-insert="6">6</button>
+          <button class="key key-op" data-insert="*">×</button>
+
+          <button class="key" data-insert="1">1</button>
+          <button class="key" data-insert="2">2</button>
+          <button class="key" data-insert="3">3</button>
+          <button class="key key-op" data-insert="-">−</button>
+
+          <button class="key" data-insert="0">0</button>
+          <button class="key" data-insert=".">.</button>
+          <button class="key" data-insert="(">(</button>
+          <button class="key" data-insert=")">)</button>
+
+          <button class="key key-op" data-insert="+">+</button>
+          <button class="key key-action" id="btn-backspace">⌫</button>
+
+        </div>
+
+        <div class="pad-bottom">
+          <button class="key key-clear" id="btn-clear">C</button>
+          <button class="key key-equals" id="btn-equals">=</button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROBLEMS -->
+  <section id="tab-problems" class="tab-panel">
+
+    <div class="problems-wrap">
+
+      <div class="level-row">
+        <label for="level-select">Қиындық деңгейі:</label>
+
+        <select id="level-select">
+          <option value="easy">Оңай</option>
+          <option value="medium">Орташа</option>
+          <option value="hard">Қиын</option>
+          <option value="olymp">Өте қиын</option>
+        </select>
+
+        <button id="btn-generate" class="primary-btn">
+          Жаңа есеп
+        </button>
+      </div>
+
+      <div id="problem-area" class="problem-area" hidden>
+
+        <h3>Есеп</h3>
+
+        <div id="problem-text" class="problem-text"></div>
+
+        <button id="btn-reveal" class="secondary-btn">
+          Шешімін көрсету
+        </button>
+
+        <div id="solution-area" hidden>
+          <h3>Шешімі</h3>
+          <div id="solution-text" class="problem-text"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FORMULAS -->
+  <section id="tab-book" class="tab-panel">
+
+    <div class="book-wrap" id="book-list"></div>
+
+  </section>
+
+</main>
+
+<script src="calculator.js"></script>
+<script src="problems.js"></script>
+<script src="formulas.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
